@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghibli Park Itinerary Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ghibli Park Itinerary Builder</h1>
+        <form id="itineraryForm" class="form-container">
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Personal Details</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                            <p class="error-text" id="fullNameError">Full name is required.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" placeholder="dd.mm.yyyy">
+                            <p class="error-text" id="dobError">Date of birth is required.</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="gender" value="Male"> Male
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="Female"> Female
+                            </label>
+                        </div>
+                        <p class="error-text" id="genderError">Please select your gender.</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Ghibli Park Selection</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <p class="selection-note">Click a place to select it. Click it again to deselect it.</p>
+                    <div class="global-error" id="placesError" style="display: none;">Please select at least one Ghibli Park place.</div>
+                    <div class="places-grid">
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/gwh5.jpg" alt="No-Face">
+                            <h3>Ghibli Posters</h3>
+                            <p>A collection of Studio Ghibli posters, film and music packagings, books and more, all in one place.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/gwh2.jpg" alt="No-Face">
+                            <h3>Open Warehouse</h3>
+                            <p>Contains production artifaxts and sculptures from past exhibits in Japan and abroad.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/c3.jpg" alt="No-Face">
+                            <h3>Director's Office</h3>
+                            <p>Yubaba from 'Spirited Away' is busy at work.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/gwh4.jpg" alt="No-Face">
+                            <h3>Ghibli Meals</h3>
+                            <p>Why does the food in Studio Ghibli films look so delicious? Those secrets are revealed here.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/c5.jpg" alt="No-Face">
+                            <h3>Central Stairs</h3>
+                            <p>A brilliant mosaic tile staircase connecting first and second floors.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/gwh8.jpg" alt="No-Face">
+                            <h3>Catbus Room</h3>
+                            <p>In the play area that recreates the world of My Neighbor Totoro, a one-of-a-kind Cat Bus awaits.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/gwh9.jpg" alt="No-Face">
+                            <h3>Children's Town</h3>
+                            <p>This area is a mini-replica of the Higashi-Koganei Station area in Tokyo where Studio Ghibli is located.</p>
+                        </div>
+                        <div class="place-card" data-place="No-Face" data-desc="Part of interactive exhibits,where you can become your favorite Studio Ghibli characters.">
+                            <img src="./assets/gwh10.jpg" alt="No-Face">
+                            <h3>Garen in the Sky</h3>
+                            <p>Robot Soldiers, from Castie in the s=Sky, wait patiently for their master to return.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Visitors Details</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="totalVisitors">Total Visitors</label>
+                            <input type="number" id="totalVisitors" name="totalVisitors" min="1">
+                            <p class="error-text" id="totalVisitorsError">Total visitors is required.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Number of Children</label>
+                            <input type="number" id="children" name="children" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Accommodation</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label for="accommodation">Select Accommodation</label>
+                        <select id="accommodation" name="accommodation">
+                            <option value="">-- Choose accommodation --</option>
+                            <option value="No accommodation needed">No accommodation needed</option>
+                            <option value="Forest View Hotel">Forest View Hotel</option>
+                            <option value="Totoro Family Inn">Totoro Family Inn</option>
+                            <option value="Witch Valley Guesthouse">Witch Valley Guesthouse</option>
+                            <option value="Luxury Ghibli Resort">Luxury Ghibli Resort</option>
+                        </select>
+                        <p class="error-text" id="accommodationError">Please select an accommodation option.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2>Payment Details</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" name="cardName" placeholder="Name on card">
+                            <p class="error-text" id="cardNameError">Name on card is required.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456">
+                            <p class="error-text" id="cardNumberError">Card number is required.</p>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiration Date</label>
+                            <input type="month" id="expiry" name="expiry">
+                            <p class="error-text" id="expiryError">Expiration date is required.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvc">CVC</label>
+                            <input type="text" id="cvc" name="cvc" maxlength="3">
+                            <p class="error-text" id="cvcError">CVC is required.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Generate Itinerary</button>
+            <div class="global-error" id="globalError">There are mandatory items pending to be filled. Please complete the required fields.</div>
+        </form>
+
+
+
+        <div id="itineraryResult" class="result-container" style="display: none;">
+            <h2>Your Ghibli Park Itinerary</h2>
+            <div class="result-section">
+                <h3>Personal Details</h3>
+                <p><strong>Name:</strong> <span id="resultName"></span></p>
+                <p><strong>Gender:</strong> <span id="resultGender"></span></p>
+                <p><strong>Date of Birth:</strong> <span id="resultDob"></span></p>
+            </div>
+            <div class="result-section">
+                <h3>Selected Park Places</h3>
+                <ul id="resultPlaces"></ul>
+            </div>
+            <div class="result-section">
+                <h3>Visitors Details</h3>
+                <p><strong>Total Visitors:</strong> <span id="resultVisitors"></span></p>
+                <p><strong>Children:</strong> <span id="resultChildren"></span></p>
+            </div>
+            <div class="result-section">
+                <h3>Accommodation</h3>
+                <p><strong>Selected Option:</strong> <span id="resultAccommodation"></span></p>
+            </div>
+            <div class="result-section">
+                <h3>Payment Details</h3>
+                <p><strong>Name on Card:</strong> <span id="resultCardName"></span></p>
+                <p><strong>Card Number:</strong> <span id="resultCardNumber"></span></p>
+                <p><strong>Expiration Date:</strong> <span id="resultExpiry"></span></p>
+                <p><strong>CVC:</strong> Provided</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPlaces = new Set();
+  
+        function toggleSection(header) {
+            header.classList.toggle('active');
+        }
+        document.querySelectorAll('.place-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const placeName = this.dataset.place;
+                if (selectedPlaces.has(placeName)) {
+                    selectedPlaces.delete(placeName);
+                    this.classList.remove('selected');
+                } else {
+                    selectedPlaces.add(placeName);
+                    this.classList.add('selected');
+                }
+            });
+        });
+   
+        document.getElementById('itineraryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const globalError = document.getElementById('globalError');
+            const fullNameError = document.getElementById('fullNameError');
+            const dobError = document.getElementById('dobError');
+            const genderError = document.getElementById('genderError');
+            const totalVisitorsError = document.getElementById('totalVisitorsError');
+            const placesError = document.getElementById('placesError');
+            const accommodationError = document.getElementById('accommodationError');
+            const cardNameError = document.getElementById('cardNameError');
+            const cardNumberError = document.getElementById('cardNumberError');
+            const expiryError = document.getElementById('expiryError');
+            const cvcError = document.getElementById('cvcError');
+            
+            let isFormValid = true;
+            
+            fullNameError.style.display = 'none';
+            dobError.style.display = 'none';
+            genderError.style.display = 'none';
+            totalVisitorsError.style.display = 'none';
+            placesError.style.display = 'none';
+            accommodationError.style.display = 'none';
+            cardNameError.style.display = 'none';
+            cardNumberError.style.display = 'none';
+            expiryError.style.display = 'none';
+            cvcError.style.display = 'none';
+            
+            const fullName = document.getElementById('fullName').value;
+            if (!fullName.trim()) {
+                fullNameError.style.display = 'block';
+                isFormValid = false;
+            }
+            const dob = document.getElementById('dob').value;
+            if (!dob) {
+                dobError.style.display = 'block';
+                isFormValid = false;
+            }
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) {
+                genderError.style.display = 'block';
+                isFormValid = false;
+            }
+            
+            if (selectedPlaces.size === 0) {
+                placesError.style.display = 'block';
+                isFormValid = false;
+            }
+            
+            const totalVisitors = document.getElementById('totalVisitors').value;
+            if (!totalVisitors) {
+                totalVisitorsError.style.display = 'block';
+                isFormValid = false;
+            }
+            
+            const accommodationValue = document.getElementById('accommodation').value;
+            if (!accommodationValue) {
+                accommodationError.style.display = 'block';
+                isFormValid = false;
+            }
+            
+            const cardName = document.getElementById('cardName').value;
+            if (!cardName.trim()) {
+                cardNameError.style.display = 'block';
+                isFormValid = false;
+            }
+            const cardNumber = document.getElementById('cardNumber').value;
+            if (!cardNumber.trim()) {
+                cardNumberError.style.display = 'block';
+                isFormValid = false;
+            }
+            const expiry = document.getElementById('expiry').value;
+            if (!expiry) {
+                expiryError.style.display = 'block';
+                isFormValid = false;
+            }
+            const cvc = document.getElementById('cvc').value;
+            if (!cvc.trim()) {
+                cvcError.style.display = 'block';
+                isFormValid = false;
+            }
+            
+
+            if (!isFormValid) {
+                globalError.style.display = 'block';
+                return;
+            }
+            globalError.style.display = 'none';
+            
+    
+            const children = document.getElementById('children').value;
+            const selectedAccommodation = document.getElementById('accommodation').value;
+    
+            const maskedCardNumber = '**** **** **** ' + cardNumber.trim().slice(-4);
+            
+     
+            document.getElementById('resultName').textContent = fullName;
+            document.getElementById('resultGender').textContent = gender.value;
+            document.getElementById('resultDob').textContent = dob;
+            document.getElementById('resultVisitors').textContent = totalVisitors;
+            document.getElementById('resultChildren').textContent = children;
+            document.getElementById('resultAccommodation').textContent = selectedAccommodation;
+            document.getElementById('resultCardName').textContent = cardName;
+            document.getElementById('resultCardNumber').textContent = maskedCardNumber;
+            document.getElementById('resultExpiry').textContent = expiry;
+    
+            const placesList = document.getElementById('resultPlaces');
+            placesList.innerHTML = '';
+            selectedPlaces.forEach(place => {
+                const listItem = document.createElement('li');
+                listItem.textContent = place;
+                placesList.appendChild(listItem);
+            });
+  
+            document.getElementById('itineraryResult').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
